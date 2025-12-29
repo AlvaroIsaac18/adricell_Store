@@ -1,0 +1,2357 @@
+/* ============================================ */
+/* 1. VARIABLES Y RESET              */
+/* ============================================ */
+:root {
+  --color-principal: #f04fac;
+  --color-secundario: #343cae;
+  --navbar-altura: 4rem;
+  --navbar-bg: #ffffff;
+  --sombra-suave: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --fuente-principal: system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth !important;
+}
+
+body {
+  font-family: var(--fuente-principal);
+  overflow-x: hidden; /* Evita scroll horizontal indeseado */
+}
+
+/* Clases de utilidad */
+.none {
+  display: none !important;
+}
+
+/* ============================================ */
+/* 2. ANIMACIONES                    */
+/* ============================================ */
+@keyframes appear {
+  from {
+    opacity: 0;
+    clip-path: inset(5% 0% 10% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Clase para efectos de scroll (antes .d) */
+.scroll-effect {
+  animation: appear linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 37%; /* Ajustado para mejor suavidad */
+}
+
+/* ============================================ */
+/* 3. NAVBAR Y HEADER                */
+/* ============================================ */
+.navbar-m {
+  height: var(--navbar-altura);
+  background-color: var(--navbar-bg);
+  box-shadow: 2px 2px 5px 1px rgba(240, 79, 173, 0.2);
+  padding: 0 1rem;
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+/* Líneas decorativas del navbar */
+.navbar-m::before {
+  content: "";
+  background-color: var(--color-principal);
+  height: 2px;
+  width: 100%;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  box-shadow: 0px 0px 10px 1px var(--color-principal);
+}
+
+.navbar-m::after {
+  content: "";
+  background-color: var(--color-principal);
+  height: 100%;
+  width: 0.6rem;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  box-shadow: 0px 0px 5px 1px var(--color-principal);
+}
+
+.logo img {
+  width: 3.5rem;
+  margin-right: 0.5rem;
+}
+
+.logo h4 {
+  margin: 0;
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.logo span:nth-child(1) {
+  color: var(--color-principal);
+}
+.logo span:nth-child(2) {
+  color: var(--color-secundario);
+}
+
+/* Menú de navegación */
+.menu-navbar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.menu-navbar li a {
+  text-decoration: none;
+  color: #333;
+  transition: 0.3s ease;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.menu-navbar li a:hover {
+  color: var(--color-secundario);
+  transform: translateY(-2px);
+}
+
+.menu-navbar li a i {
+  display: none; /* Ocultos en escritorio para limpieza visual */
+}
+
+/* Buscador */
+.search-m {
+  position: relative;
+}
+
+.search-m input {
+  border: 1px solid var(--color-secundario);
+  padding: 0.3rem 1rem;
+  border-radius: 50px;
+  outline: none;
+  width: 240px;
+  transition: width 0.3s ease;
+}
+
+.search-m input:focus {
+  width: 280px;
+}
+
+.btn-search-m {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-secundario);
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+/* Botón Hamburguesa */
+.menu-btn {
+  display: none;
+  font-size: 2rem;
+  color: var(--color-principal);
+  cursor: pointer;
+}
+
+/* ============================================ */
+/* 4. COMPONENTES GLOBALES           */
+/* ============================================ */
+
+/* Botón Principal */
+.btn-m {
+  border: 2px solid var(--color-secundario);
+  background-color: var(--color-secundario);
+  padding: 0.7rem 2rem;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s ease;
+  display: inline-block;
+}
+
+.btn-m:hover {
+  background-color: white;
+  color: var(--color-secundario);
+  transform: scale(1.05);
+}
+
+.btn-m a {
+  color: white;
+}
+
+.btn-m a:hover {
+  color: var(--color-secundario);
+}
+
+/* WhatsApp Flotante */
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 30px;
+  right: 30px;
+  background-color: #25d366;
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 30px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.whatsapp-float:hover {
+  background-color: #128c7e;
+  color: white;
+  transform: translateY(-5px);
+}
+
+/* Wave Decorativo */
+.wave-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: -1;
+  opacity: 0.8;
+}
+
+/* ============================================ */
+/* 5. SECCIONES PRINCIPALES          */
+/* ============================================ */
+
+/* --- Hero Section --- */
+.initial-section {
+  min-height: 90vh; /* Cambiado de height fijo a min-height */
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.text-initial-m h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem); /* Tipografía responsiva */
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.text-initial-m h1 span:first-child {
+  color: var(--color-principal);
+}
+.text-initial-m h1 span:nth-child(2) {
+  color: var(--color-secundario);
+}
+
+.text-initial-m p {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+.data-more h3 {
+  color: var(--color-secundario);
+  font-weight: bold;
+}
+
+/* --- Features Section --- */
+.very-content {
+  padding: 5rem 0;
+}
+
+.very-content h2,
+.subtitule h2 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+
+/* Decoración debajo de títulos */
+.very-content h2::after,
+.subtitule h2::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    var(--color-secundario),
+    var(--color-principal)
+  );
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.feature-card {
+  text-align: center;
+  padding: 2rem;
+  transition: 0.3s ease;
+  border-radius: 10px;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--sombra-suave);
+}
+
+.feature-card i {
+  font-size: 4rem;
+  color: #ddd;
+  margin-bottom: 1rem;
+  display: block;
+  transition: 0.3s;
+}
+
+.feature-card:hover i {
+  color: var(--color-principal);
+}
+
+/* --- Marcas Section --- */
+.marcas-section {
+  padding: 4rem 0;
+}
+
+.cards-marcas img {
+  height: 90px; /* Tamaño consistente */
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.7;
+  transition: 0.3s ease;
+}
+
+.cards-marcas img:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* --- Product Cards --- */
+.product-card {
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
+  transition: transform 0.3s, box-shadow 0.3s;
+  height: 100%; /* Igualar alturas en grid */
+  max-width: 350px;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card-image-container {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.5s ease;
+}
+
+.product-card:hover .card-image {
+  transform: scale(1.1);
+}
+
+.badge-new {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #fce762;
+  color: #333;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.card-content {
+  padding: 1.5rem;
+}
+
+.card-category {
+  font-size: 0.8rem;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
+
+.card-location {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.card-metadata {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #eee;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* ============================================ */
+/* 7. SECCIONES NUEVAS (Testimonios y FAQ)   */
+/* ============================================ */
+
+/* --- Testimonials Section --- */
+.testimonials-section {
+  padding: 5rem 0;
+  background-color: #ffffff;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  position: relative;
+  display: inline-block;
+  color: #333;
+}
+
+/* Reutilizamos el subrayado bonito que ya tenías */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 50%;
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    var(--color-secundario),
+    var(--color-principal)
+  );
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.testimonial-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05); /* Sombra muy sutil y elegante */
+  border: 1px solid #f0f0f0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(52, 60, 174, 0.15); /* Sombra azulada al hover */
+  border-color: var(--color-principal); /* Borde rosa suave al hover */
+  box-shadow: 0px 0px 10px 1px var(--color-principal);
+}
+
+.quote-icon {
+  font-size: 2rem;
+  color: var(--color-principal);
+  opacity: 0.9;
+  margin-bottom: 1rem;
+}
+
+.testimonial-text {
+  font-style: italic;
+  color: #555;
+  line-height: 1.6;
+}
+
+.user-avatar-placeholder {
+  width: 50px;
+  height: 50px;
+  background-color: var(--color-secundario);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* --- FAQ & Guarantee Section --- */
+.faq-guarantee-section {
+  border-top: 1px solid #eee;
+}
+
+.benefit-item {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+  transition: 0.3s;
+}
+
+.benefit-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Estilos personalizados para el Acordeón de Bootstrap */
+.custom-accordion .accordion-item {
+  border: none;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.custom-accordion .accordion-button {
+  font-weight: 600;
+  color: #333;
+  background-color: white;
+  box-shadow: none; /* Quita el borde azul por defecto al clickear */
+}
+
+.custom-accordion .accordion-button:not(.collapsed) {
+  color: var(--color-secundario);
+  background-color: rgba(
+    52,
+    60,
+    174,
+    0.05
+  ); /* Fondo azul muy clarito al abrir */
+}
+
+.custom-accordion .accordion-button:not(.collapsed)::after {
+  /* Cambia el color de la flechita del acordeón */
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23343cae'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+.custom-accordion .accordion-button:focus {
+  box-shadow: none;
+  border-color: rgba(0, 0, 0, 0.125);
+}
+
+.card-footer {
+  padding: 1rem 1.5rem;
+  background-color: #f8f9fa;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-details {
+  background-color: var(--color-secundario);
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.btn-details:hover {
+  background-color: var(--color-principal);
+  color: white;
+}
+
+/* --- Contact Section --- */
+.contact-section {
+  padding: 4rem 0;
+  background-color: #f9f9f9;
+}
+
+.contact-container {
+  display: flex;
+  background: white;
+  border-radius: 12px;
+  box-shadow: var(--sombra-suave);
+  overflow: hidden;
+  flex-wrap: wrap; /* Clave para responsive */
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 300px;
+  padding: 3rem;
+  background-color: white;
+  border-right: 1px solid #eee;
+}
+
+.contact-form-wrapper {
+  flex: 1.5;
+  min-width: 300px;
+  padding: 3rem;
+}
+
+.info-block {
+  display: flex;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.contact-icon {
+  font-size: 1.5rem;
+  color: var(--color-secundario);
+}
+
+.social-icons-contact a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--color-secundario);
+  color: white;
+  border-radius: 50%;
+  margin-right: 10px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.social-icons-contact a:hover {
+  background-color: var(--color-principal);
+}
+
+/* Formulario */
+.form-group-double {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group-double input,
+.form-group-single input,
+.form-group-single textarea {
+  width: 100%;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background-color: #f8f9fa;
+}
+
+.form-group-double input:focus,
+.form-group-single input:focus,
+textarea:focus {
+  border-color: var(--color-secundario);
+  background-color: white;
+  outline: none;
+}
+
+.contact-form button {
+  width: 100%;
+  background-color: var(--color-secundario);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #0c61cf;
+}
+
+/* --- Footer --- */
+.adrice-footer {
+  background-color: #0b1a2d;
+  color: #e0e0e0;
+  padding: 4rem 0 1rem 0;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+  border-bottom: 1px solid #2c4463;
+  padding-bottom: 2rem;
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links a,
+.legal-links a {
+  color: #aebfd4;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-links a:hover,
+.legal-links a:hover {
+  color: var(--color-principal);
+}
+
+.social-icons a {
+  color: white;
+  font-size: 1.2rem;
+  margin-right: 1rem;
+}
+
+.newsletter-form input {
+  padding: 8px;
+  border-radius: 4px;
+  border: none;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.newsletter-form button {
+  width: 100%;
+  padding: 8px;
+  background-color: var(--color-principal);
+  border: none;
+  color: white;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+/* ============================================ */
+/* 6. RESPONSIVE DESIGN              */
+/* ============================================ */
+
+/* Tablet y Móvil (Bootstrap md breakpoint < 992px) */
+@media (max-width: 991px) {
+  /* Navbar Móvil */
+  .menu-btn {
+    display: block; /* Mostrar botón hamburguesa */
+    z-index: 1002;
+  }
+
+  .menu-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(-100%); /* Oculto arriba */
+    transition: transform 0.4s ease-in-out;
+    z-index: 1001;
+  }
+
+  .menu-navbar.is-active {
+    transform: translateY(0); /* Mostrar */
+  }
+
+  .menu-navbar ul {
+    flex-direction: column !important;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .menu-navbar li a {
+    font-size: 1.5rem;
+    justify-content: center;
+  }
+
+  .menu-navbar li a i {
+    display: inline-block; /* Mostrar iconos en menú móvil */
+  }
+
+  /* Hero Section */
+  .initial-section {
+    text-align: center;
+    padding-top: 6rem; /* Espacio para navbar fijo */
+  }
+
+  .content-hero-wrapper {
+    flex-direction: column-reverse; /* Imagen arriba o abajo según prefieras */
+  }
+
+  .img-right {
+    margin-bottom: 2rem;
+  }
+
+  .img-right img {
+    width: 80%; /* Reducir tamaño imagen en móvil */
+    max-width: 400px;
+  }
+
+  /* Contacto */
+  .form-group-double {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .form-group-double input {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Móvil Pequeño (< 576px) */
+@media (max-width: 576px) {
+  .text-initial-m h1 {
+    font-size: 2.2rem;
+  }
+
+  .btn-m {
+    width: 100%; /* Botones ancho completo en móvil */
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .legal-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+}
+/* ============================================ */
+/* 8. CTA DE ALTO IMPACTO & CONTACTO PRO     */
+/* ============================================ */
+
+/* --- CTA Section Styles --- */
+.cta-section {
+  padding: 6rem 0;
+  /* Degradado lineal atractivo con tus colores */
+  background: linear-gradient(
+    135deg,
+    var(--color-secundario) 0%,
+    var(--color-principal) 100%
+  );
+  color: white;
+  text-align: center;
+}
+
+.cta-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.cta-subtitle {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Botones del CTA */
+.btn-cta-primary {
+  background-color: white;
+  color: var(--color-secundario);
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  display: inline-block;
+}
+
+.btn-cta-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  color: var(--color-principal);
+}
+
+.btn-cta-outline {
+  background-color: transparent;
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn-cta-outline:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: white;
+  color: white;
+}
+
+/* Decoración de fondo animada */
+.cta-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 0;
+}
+
+.circle-1 {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  left: -50px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.circle-2 {
+  width: 200px;
+  height: 200px;
+  bottom: -50px;
+  right: -20px;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(20px);
+  }
+}
+
+/* --- Contacto PRO Styles --- */
+.contact-section-pro {
+  padding: 5rem 0;
+  background-color: #f8f9fa; /* Fondo gris muy suave para la sección */
+}
+
+.contact-wrapper {
+  background-color: white;
+  border-radius: 20px;
+  overflow: hidden; /* Para que el borde redondeado corte las esquinas */
+}
+
+.contact-info-box {
+  background-color: var(--color-secundario); /* Fondo azul corporativo */
+  position: relative;
+  overflow: hidden;
+}
+
+.icon-circle {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+}
+
+.social-links-pro a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  border-radius: 50%;
+  margin-right: 10px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.social-links-pro a:hover {
+  background-color: var(--color-principal);
+  transform: scale(1.1);
+}
+
+.circle-decoration {
+  position: absolute;
+  bottom: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+}
+
+/* Inputs flotantes personalizados */
+.form-floating > .form-control:focus,
+.form-floating > .form-control:not(:placeholder-shown) {
+  border-color: var(--color-secundario);
+  box-shadow: 0 0 0 0.25rem rgba(52, 60, 174, 0.1);
+}
+
+.btn-submit-pro {
+  background-color: var(--color-principal);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+
+.btn-submit-pro:hover {
+  background-color: var(--color-secundario);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Ajuste Mobile */
+@media (max-width: 991px) {
+  .cta-title {
+    font-size: 2rem;
+  }
+
+  .contact-info-box {
+    padding: 3rem !important;
+  }
+
+  .contact-wrapper .col-lg-7 {
+    padding: 3rem !important;
+  }
+}
+/* --- Scroll to Top Button --- */
+.scroll-to-top-float {
+  position: fixed;
+  width: 60px !important;
+  height: 60px !important;
+  bottom: 180px !important; /* Separado del botón de WhatsApp */
+  right: 30px;
+  background-color: var(--color-principal); /* Usando color principal */
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 30px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  transition: 0.3s ease;
+  cursor: pointer;
+  /* Animación de entrada/salida */
+  animation: fadeInOut 0.3s ease;
+}
+
+.scroll-to-top-float:hover {
+  background-color: var(--color-secundario);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 576px) {
+  /* Ajuste de posición en móvil para que no se superponga */
+  .whatsapp-float {
+    bottom: 20px;
+    right: 15px;
+  }
+  .scroll-to-top-float {
+    bottom: 90px;
+    right: 15px;
+    width: 50px;
+    height: 50px;
+    font-size: 25px;
+  }
+}
+/* ============================================ */
+/* 10. ESTILOS CATÁLOGO DE PRODUCTOS         */
+/* ============================================ */
+
+/* --- Hero del Catálogo --- */
+.catalog-hero {
+  height: 300px;
+  background: linear-gradient(rgba(11, 26, 45, 0.8), rgba(52, 60, 174, 0.6)),
+    url("../img/celulares.png");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  margin-bottom: 2rem;
+  border-radius: 0 0 50px 50px; /* Borde inferior curvo moderno */
+}
+
+.catalog-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* --- Switch de Moneda (Toggle) --- */
+.currency-toggle-container {
+  position: relative;
+  display: inline-block;
+  width: 140px;
+  height: 40px;
+}
+
+.currency-checkbox {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.currency-label {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #f0f0f0;
+  border-radius: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+  font-weight: bold;
+  font-size: 0.8rem;
+  border: 1px solid #ddd;
+}
+
+.currency-usd,
+.currency-ves {
+  z-index: 1;
+  width: 50%;
+  text-align: center;
+  transition: color 0.4s;
+}
+
+.currency-ball {
+  position: absolute;
+  height: 32px;
+  width: 65px;
+  left: 4px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 34px;
+  transition: 0.4s;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 0;
+}
+
+/* Estado activo (Checkeado = VES) */
+.currency-checkbox:checked + .currency-label .currency-ball {
+  transform: translateX(65px);
+  background-color: var(--color-secundario);
+}
+
+.currency-checkbox:checked + .currency-label .currency-ves {
+  color: white;
+}
+
+.currency-checkbox:not(:checked) + .currency-label .currency-ball {
+  background-color: var(--color-principal);
+}
+
+.currency-checkbox:not(:checked) + .currency-label .currency-usd {
+  color: white;
+}
+
+/* --- Brand Pills (Barra de Marcas) --- */
+.brand-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  scrollbar-width: none; /* Firefox */
+}
+.brand-track::-webkit-scrollbar {
+  display: none;
+} /* Chrome */
+
+.brand-pill {
+  min-width: 120px;
+  height: 100px;
+  background: white;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #eee;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.brand-pill:hover,
+.brand-pill.active {
+  border-color: var(--color-secundario);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.brand-pill img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: grayscale(100%);
+  transition: 0.3s;
+}
+
+.brand-pill:hover img,
+.brand-pill.active img {
+  filter: grayscale(0%);
+}
+
+/* --- Card Styles Updates --- */
+.specs-row {
+  display: flex;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 0.5rem;
+}
+
+.specs-row span {
+  background: #f8f9fa;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid #eee;
+}
+
+.price-row {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-principal);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.currency-code {
+  font-size: 0.8rem;
+  color: #999;
+  font-weight: normal;
+  align-self: flex-end;
+  margin-bottom: 4px;
+}
+
+.overlay-actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: 0.3s ease;
+}
+
+.product-card:hover .overlay-actions {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.action-btn {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  color: var(--color-secundario);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.action-btn:hover {
+  background: var(--color-principal);
+  color: white;
+}
+
+.badge-offer {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #ff4757;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.btn-cart {
+  background-color: var(--color-secundario);
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-cart:hover {
+  background-color: #0b1a2d;
+  color: white;
+}
+
+/* --- Paginación Custom --- */
+.custom-pagination .page-link {
+  border: none;
+  color: #666;
+  margin: 0 5px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+.custom-pagination .page-item.active .page-link {
+  background-color: var(--color-principal);
+  color: white;
+  box-shadow: 0 4px 10px rgba(240, 79, 173, 0.4);
+}
+
+.custom-pagination .page-link:hover {
+  background-color: #f0f0f0;
+  color: var(--color-secundario);
+}
+/* ============================================ */
+/* 11. CONTACTO VIBRANT STYLE (ADRICELL)     */
+/* ============================================ */
+
+/* --- Utilidad de Degradado Global --- */
+.text-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--color-secundario),
+    var(--color-principal)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(
+    135deg,
+    var(--color-secundario) 0%,
+    var(--color-principal) 100%
+  );
+}
+
+/* --- Hero Section --- */
+.contact-hero-gradient {
+  /* Fondo con imagen sutil y degradado superpuesto */
+  background: linear-gradient(
+      135deg,
+      rgba(52, 60, 174, 0.9),
+      rgba(240, 79, 173, 0.8)
+    ),
+    url("../img/celulares.png"); /* Asegúrate de que esta imagen exista o cambia ruta */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  height: 50vh;
+  width: 100%;
+
+  border-bottom-left-radius: 50px;
+  border-bottom-right-radius: 50px;
+}
+
+.bg-white-glass {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.tracking-wider {
+  letter-spacing: 2px;
+}
+
+/* --- Split Section (Clean & Modern) --- */
+.contact-split-section {
+  padding: 6rem 0;
+  background-color: white;
+}
+
+.icon-box-gradient {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  background: linear-gradient(
+    135deg,
+    var(--color-secundario),
+    var(--color-principal)
+  );
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  box-shadow: 0 10px 20px rgba(52, 60, 174, 0.2);
+}
+
+.info-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.info-hover:hover {
+  transform: translateX(10px);
+  background-color: white !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border-color: #f0f0f0;
+}
+
+/* --- Formulario "Glass" con Degradado --- */
+.contact-form-card-gradient {
+  /* El degradado bello de fondo */
+  background: linear-gradient(
+    135deg,
+    var(--color-secundario) 0%,
+    var(--color-principal) 100%
+  );
+  border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(52, 60, 174, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Círculos decorativos dentro del form (opcional) */
+.contact-form-card-gradient::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.form-glass {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.form-glass::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.form-glass:focus {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: white;
+  box-shadow: none;
+  color: white;
+}
+
+.btn-white-glow {
+  background-color: white;
+  color: var(--color-principal);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transition: 0.3s;
+}
+
+.btn-white-glow:hover {
+  background-color: #f8f9fa;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  color: var(--color-secundario);
+}
+
+/* --- Locations Section (Light & Cards) --- */
+.locations-section-styled {
+  padding-top: 5rem;
+  background-color: #f9fbfd;
+}
+
+.location-card-modern {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  border-bottom: 5px solid var(--color-principal); /* Detalle de color */
+  transition: 0.4s ease;
+  position: relative;
+}
+
+.location-card-modern:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 20px 40px rgba(52, 60, 174, 0.15);
+}
+
+.loc-map-preview {
+  height: 140px;
+  background-color: #eee;
+  background-image: url("../img/imagen_local.jpg");
+  background-position: center;
+}
+
+.loc-icon {
+  width: 70px;
+  height: 70px;
+  background: white;
+  border-radius: 50%;
+  margin: -35px auto 0; /* Subir para solapar */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  color: var(--color-principal);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 2;
+}
+
+.btn-outline-gradient {
+  border: 2px solid var(--color-secundario);
+  color: var(--color-secundario);
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-outline-gradient:hover {
+  background: linear-gradient(
+    135deg,
+    var(--color-secundario),
+    var(--color-principal)
+  );
+  border-color: transparent;
+  color: white;
+}
+
+/* --- Brand Strip --- */
+.grayscale-logos img {
+  filter: grayscale(100%);
+  opacity: 0.6;
+  transition: 0.3s;
+}
+
+.grayscale-logos img:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+/* --- Social Gradient --- */
+.social-gradient-links a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #eee;
+  color: #555;
+  margin-right: 10px;
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: 0.8s ease all !important;
+}
+
+.social-gradient-links a:hover {
+  background: linear-gradient(
+    135deg,
+    var(--color-secundario),
+    var(--color-principal)
+  );
+  color: white;
+  transform: rotate(360deg);
+  transition: 0s ease all !important;
+}
+
+/* --- Estilos para la Barra Lateral Mejorada --- */
+.custom-sidebar-style {
+  background-color: #f8f9fa; /* Fondo gris muy suave */
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Sombra sutil para que resalte */
+}
+
+.filter-group h6 {
+  color: var(--color-secundario);
+  border-bottom: 2px solid rgba(52, 60, 174, 0.1);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+/* Checkboxes personalizados */
+.form-check-input:checked {
+  background-color: var(--color-principal);
+  border-color: var(--color-principal);
+}
+
+/* --- Mejoras en los Iconos de Marca (Top) --- */
+.brand-pill {
+  cursor: pointer;
+  border: 2px solid transparent; /* Preparar borde para estado activo */
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.brand-pill:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+.brand-pill.active {
+  border-color: var(--color-secundario);
+  background-color: white;
+  opacity: 1;
+  box-shadow: 0 5px 15px rgba(52, 60, 174, 0.2);
+  transform: scale(1.05);
+}
+
+/* --- Paginación --- */
+.custom-pagination .page-item.active .page-link {
+  background-color: var(--color-principal);
+  border-color: var(--color-principal);
+  color: white;
+}
+.custom-pagination .page-link {
+  color: var(--color-secundario);
+  cursor: pointer;
+}
+
+/* --- 3. Cards de Valores --- */
+.value-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: 0.4s ease all;
+  height: 100%;
+  border-bottom: 4px solid transparent;
+}
+
+.value-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(52, 60, 174, 0.15);
+  border-bottom-color: var(--color-principal);
+  transition: 0.4s ease all;
+}
+
+.value-icon {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(
+    135deg,
+    var(--color-secundario),
+    var(--color-principal)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================================ */
+/* ESTILOS CHATBOT ADRICELL (Integrado)         */
+/* ============================================ */
+
+/* Posicionamiento para no chocar con el WhatsApp existente */
+.adricell-chat-btn {
+  position: fixed;
+  bottom: 100px; /* Encima del botón de WhatsApp */
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(
+    135deg,
+    var(--color-secundario),
+    var(--color-principal)
+  );
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(52, 60, 174, 0.3);
+  z-index: 1100; /* Superior al navbar y otros elementos */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.adricell-chat-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(240, 79, 173, 0.4);
+}
+
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: #ff4757;
+  color: white;
+  font-size: 0.75rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  border: 2px solid white;
+}
+
+/* Ventana Principal */
+.adricell-chat-window {
+  position: fixed;
+  bottom: 40px; /* Ajustado para abrirse sobre el botón */
+  right: 8%;
+  width: 350px;
+  height: 500px;
+  background-color: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: bottom right;
+}
+
+/* Estado Oculto (usando tu clase utilitaria .none o lógica propia) */
+.adricell-chat-window.none {
+  display: none !important; /* O alternativamente opacity: 0; pointer-events: none; */
+}
+
+/* Header Estilo "Bot.jpg" */
+.chat-header {
+  background: linear-gradient(
+    135deg,
+    var(--color-secundario) 0%,
+    var(--color-principal) 100%
+  );
+  padding: 1.5rem;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-bot {
+  position: relative;
+  width: 45px;
+  height: 45px;
+}
+
+.avatar-bot img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.status-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  background-color: #2ecc71;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.text-info h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.text-info p {
+  margin: 0;
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: 0.2s;
+}
+
+.close-btn:hover {
+  opacity: 1;
+  transform: rotate(90deg);
+}
+
+.adricell-chat-window {
+}
+/* Cuerpo del Chat */
+.chat-body {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Burbujas */
+.message {
+  max-width: 80%;
+  padding: 10px 15px;
+  border-radius: 15px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  position: relative;
+  word-wrap: break-word;
+}
+
+.bot-message {
+  background-color: white;
+  color: #333;
+  border-bottom-left-radius: 2px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  align-self: flex-start;
+}
+
+.user-message {
+  background: linear-gradient(
+    135deg,
+    var(--color-secundario),
+    var(--color-principal)
+  );
+  color: white;
+  border-bottom-right-radius: 2px;
+  box-shadow: 0 2px 5px rgba(52, 60, 174, 0.2);
+  align-self: flex-end;
+}
+
+/* Quick Actions (Botones rápidos) */
+.quick-actions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.quick-actions button {
+  background: transparent;
+  border: 1px solid var(--color-secundario);
+  color: var(--color-secundario);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.quick-actions button:hover {
+  background: var(--color-secundario);
+  color: white;
+}
+
+/* Footer & Input */
+.chat-footer {
+  padding: 1rem;
+  background: white;
+  border-top: 1px solid #eee;
+}
+
+#chat-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+#user-input {
+  flex: 1;
+  border: 1px solid #eee;
+  background-color: #f8f9fa;
+  padding: 10px 15px;
+  border-radius: 25px;
+  outline: none;
+  transition: 0.3s;
+}
+
+#user-input:focus {
+  border-color: var(--color-principal);
+  background-color: white;
+}
+
+#send-btn {
+  background-color: var(--color-secundario);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#send-btn:hover {
+  background-color: var(--color-principal);
+  transform: translateX(2px);
+}
+
+.powered-by {
+  text-align: center;
+  font-size: 0.65rem;
+  color: #aaa;
+  margin-top: 8px;
+}
+
+/* Loading Dots */
+.typing-indicator {
+  display: inline-flex;
+  gap: 4px;
+}
+.typing-indicator span {
+  width: 6px;
+  height: 6px;
+  background: #ccc;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+.typing-indicator span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+.typing-indicator span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive Mobile */
+@media (max-width: 576px) {
+  .adricell-chat-window {
+    width: 90%;
+    height: 70vh;
+    right: 5%;
+    bottom: 90px;
+  }
+}
+
+/* ============================================ */
+/* PRODUCT VIEW PRO (SIN CARRITO - DISEÑO PURO) */
+/* ============================================ */
+
+/* --- Layout y Estructura --- */
+.product-hero-modern {
+  background-color: #fff;
+  overflow-x: hidden;
+}
+
+.clean-breadcrumb a {
+  text-decoration: none;
+  color: #999;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+.clean-breadcrumb .active {
+  color: var(--color-secundario);
+}
+
+/* --- Carrusel Premium --- */
+.carousel-container-pro {
+  position: relative;
+  padding: 10px;
+  /* Fondo sutil detrás del carrusel */
+  background: radial-gradient(
+    circle at center,
+    rgba(240, 79, 173, 0.08) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+}
+
+.badge-exclusive {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: linear-gradient(45deg, var(--color-principal), #ff7eb3);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  z-index: 10;
+  box-shadow: 0 4px 15px rgba(240, 79, 173, 0.4);
+}
+
+.img-wrapper-gradient {
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 450px; /* Altura consistente */
+}
+
+.product-img-hero {
+  max-height: 100%;
+  width: auto !important; /* Mantiene proporción */
+  object-fit: contain;
+  filter: drop-shadow(
+    0 15px 30px rgba(0, 0, 0, 0.15)
+  ); /* Sombra realista al celular */
+  transition: transform 0.4s ease;
+}
+
+.carousel-item:hover .product-img-hero {
+  transform: scale(1.05);
+}
+
+/* Controles Carrusel personalizados */
+.control-icon {
+  width: 45px;
+  height: 45px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #333;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+.carousel-control-prev:hover .control-icon,
+.carousel-control-next:hover .control-icon {
+  background: var(--color-secundario);
+  color: white;
+}
+
+.custom-indicators button {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50%;
+  background-color: #ccc !important;
+  margin: 0 5px !important;
+  border: none !important;
+  opacity: 1 !important;
+}
+.custom-indicators .active {
+  background-color: var(--color-secundario) !important;
+  transform: scale(1.2);
+}
+
+/* --- Panel de Información Derecho --- */
+.hero-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #1a1a1a;
+}
+
+.brand-pill {
+  background: rgba(52, 60, 174, 0.1);
+  color: var(--color-secundario);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* Grid de Specs Mini */
+.specs-grid-mini {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f8f9fa;
+  padding: 10px 5px;
+  border-radius: 10px;
+  border: 1px solid #eee;
+}
+
+.spec-item i {
+  font-size: 1.2rem;
+  color: var(--color-principal);
+  margin-bottom: 5px;
+}
+
+.spec-item span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #555;
+}
+
+/* Precio Estilizado */
+.current-price {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--color-secundario);
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.currency-badge {
+  font-size: 1rem;
+  font-weight: bold;
+  background: #333;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-bottom: 12px; /* Alineación visual */
+}
+
+/* Selectores PRO */
+.label-pro {
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: block;
+  font-size: 0.9rem;
+}
+
+/* Color Selector Oculto (Estilo Radio custom) */
+.color-selector-pro {
+  display: flex;
+  gap: 15px;
+}
+.color-selector-pro input[type="radio"] {
+  display: none;
+}
+.color-selector-pro label {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--bg-color);
+  cursor: pointer;
+  border: 2px solid transparent;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px #eee; /* Doble borde */
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+/* Borde para color blanco */
+.color-selector-pro label[style*="--border-color"] {
+  background-color: var(--bg-color);
+  box-shadow: inset 0 0 0 1px var(--border-color), 0 0 0 2px #fff,
+    0 0 0 3px #eee;
+}
+
+.color-selector-pro input[type="radio"]:checked + label {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-secundario);
+}
+
+/* Storage Selector */
+.storage-selector-pro {
+  display: flex;
+  gap: 10px;
+}
+.storage-selector-pro input {
+  display: none;
+}
+.storage-selector-pro label {
+  flex: 1;
+  text-align: center;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+.storage-selector-pro input:checked + label {
+  border-color: var(--color-secundario);
+  background-color: rgba(52, 60, 174, 0.05);
+  color: var(--color-secundario);
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(52, 60, 174, 0.1);
+}
+
+/* Botones CTA */
+.btn-whatsapp-pulse {
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: white;
+  text-decoration: none;
+  padding: 15px;
+  border-radius: 50px;
+  transition: 0.3s;
+  box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.btn-whatsapp-pulse:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+  color: white;
+}
+
+.btn-outline-details {
+  text-align: center;
+  text-decoration: none;
+  color: #666;
+  font-size: 0.9rem;
+  padding: 10px;
+  border-radius: 50px;
+  transition: 0.2s;
+}
+.btn-outline-details:hover {
+  background-color: #f8f9fa;
+  color: var(--color-secundario);
+}
+
+/* --- Features Section (Cards) --- */
+.divider-gradient {
+  height: 4px;
+  width: 60px;
+  background: linear-gradient(
+    to right,
+    var(--color-principal),
+    var(--color-secundario)
+  );
+  border-radius: 2px;
+  margin-top: 10px;
+}
+
+.feature-card-pro {
+  background: white;
+  padding: 2rem;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  transition: 0.4s ease;
+}
+
+.feature-card-pro:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.icon-bubble {
+  width: 70px;
+  height: 70px;
+  background: rgba(52, 60, 174, 0.1);
+  color: var(--color-secundario);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  margin: 0 auto 1.5rem;
+}
+
+.bubble-2 {
+  background: rgba(240, 79, 173, 0.1);
+  color: var(--color-principal);
+}
+.bubble-3 {
+  background: rgba(33, 150, 243, 0.1);
+  color: #2196f3;
+}
+
+/* Responsive Mobile */
+@media (max-width: 991px) {
+  .hero-title {
+    margin-top: 1rem;
+    text-align: center;
+  }
+  .product-details-panel {
+    text-align: center;
+  }
+  .d-flex.justify-content-between {
+    justify-content: center !important;
+    gap: 15px;
+  }
+  .price-box .d-flex {
+    justify-content: center;
+  }
+  .color-selector-pro,
+  .storage-selector-pro {
+    justify-content: center;
+  }
+  .img-wrapper-gradient {
+    height: 350px;
+  }
+}
+
+/* --- ESTILOS DE ICONOS AVANZADOS --- */
+
+/* Ajuste general para Font Awesome */
+.icon-style {
+  color: var(--color-secundario);
+  margin-right: 8px;
+  font-size: 1.1em;
+  vertical-align: middle;
+  display: inline-block;
+  text-align: center;
+  width: 20px; /* Ancho fijo para alineación perfecta en listas */
+}
+
+/* Colores específicos para marcas si deseas (Opcional) */
+.fa-instagram {
+  color: #e1306c;
+}
+.fa-whatsapp {
+  color: #25d366;
+}
+.fa-facebook {
+  color: #1877f2;
+}
+.fa-google {
+  color: #db4437;
+}
+
+/* Estilo para el fallback de Emoji */
+.emoji-fallback {
+  font-style: normal;
+  font-size: 1.2em;
+  filter: grayscale(0.2); /* Un toque sutil para que no sea tan chillón */
+}
+
+/* Ajuste para listas */
+.bot-message li i.icon-style {
+  margin-top: 2px; /* Pequeño ajuste vertical */
+}

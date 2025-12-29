@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Robust Dashboard | Álvaro Patiño</title>
+    <link rel="icon" href="img/favicon.png" type="image/png" />
+
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="overlay" id="overlay"></div>
+
+    <div class="dashboard-container">
+      <aside class="sidebar" id="sidebar">
+        <div class="logo-content">
+          <div class="logo">
+            <i class="bx bxl-codepen"></i>
+            <span class="logo_name">ADRICELL</span>
+          </div>
+          <i class="bx bx-menu" id="btn-menu"></i>
+        </div>
+
+        <ul class="nav-list">
+          <li>
+            <a href="#" class="active">
+              <i class="bx bxs-grid-alt"></i>
+              <span class="links_name">Dashboard</span>
+            </a>
+            <span class="tooltip">Dashboard</span>
+          </li>
+
+          <li class="has-submenu">
+            <div class="iocn-link">
+              <a href="#">
+                <i class="bx bxs-package"></i>
+                <span class="links_name">Inventario</span>
+              </a>
+              <i class="bx bxs-chevron-down arrow"></i>
+            </div>
+            <ul class="sub-menu">
+              <li>
+                <a href="#"><i class="bx bx-barcode"></i> Productos</a>
+              </li>
+              <li>
+                <a href="#"><i class="bx bx-category"></i> Categorías</a>
+              </li>
+              <li>
+                <a href="#"><i class="bx bx-store-alt"></i> Depósitos</a>
+              </li>
+              <li>
+                <a href="#"><i class="bx bx-transfer"></i> Transferencias</a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="has-submenu">
+            <div class="iocn-link">
+              <a href="#">
+                <i class="bx bxs-truck"></i>
+                <span class="links_name">Abastecimiento</span>
+              </a>
+              <i class="bx bxs-chevron-down arrow"></i>
+            </div>
+            <ul class="sub-menu">
+              <li>
+                <a href="#"><i class="bx bx-list-plus"></i> Nueva Compra</a>
+              </li>
+              <li>
+                <a href="#"><i class="bx bx-group"></i> Proveedores</a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="has-submenu">
+            <div class="iocn-link">
+              <a href="#">
+                <i class="bx bxs-badge-dollar"></i>
+                <span class="links_name">Ventas</span>
+              </a>
+              <i class="bx bxs-chevron-down arrow"></i>
+            </div>
+            <ul class="sub-menu">
+              <li>
+                <a href="#"><i class="bx bx-cart"></i> Punto de Venta</a>
+              </li>
+              <li>
+                <a href="#"><i class="bx bxs-user-detail"></i> Clientes</a>
+              </li>
+              <li>
+                <a href="#"><i class="bx bx-shield-quarter"></i> Garantías</a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="has-submenu">
+            <div class="iocn-link">
+              <a href="#">
+                <i class="bx bxs-wallet"></i>
+                <span class="links_name">Finanzas</span>
+              </a>
+              <i class="bx bxs-chevron-down arrow"></i>
+            </div>
+            <ul class="sub-menu">
+              <li>
+                <a href="#"
+                  ><i class="bx bx-money-withdraw"></i> Caja
+                  (Apertura/Cierre)</a
+                >
+              </li>
+              <li>
+                <a href="#"><i class="bx bx-trending-down"></i> Gastos</a>
+              </li>
+              <li>
+                <a href="#"
+                  ><i class="bx bx-credit-card"></i> Créditos y Abonos</a
+                >
+              </li>
+            </ul>
+          </li>
+
+          <li class="has-submenu">
+            <div class="iocn-link">
+              <a href="#">
+                <i class="bx bxs-user-account"></i>
+                <span class="links_name">Usuarios</span>
+              </a>
+              <i class="bx bxs-chevron-down arrow"></i>
+            </div>
+            <ul class="sub-menu">
+              <li>
+                <a href="#"
+                  ><i class="bx bx-user-circle"></i> Gestionar Usuarios</a
+                >
+              </li>
+              <li>
+                <a href="#"><i class="bx bx-key"></i> Roles y Permisos</a>
+              </li>
+            </ul>
+          </li>
+
+          <li>
+            <a href="#">
+              <i class="bx bxs-megaphone"></i>
+              <span class="links_name">Anuncios</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#">
+              <i class="bx bxs-spreadsheet"></i>
+              <span class="links_name">Reportes</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#">
+              <i class="bx bxs-file-find"></i>
+              <span class="links_name">Auditoría</span>
+            </a>
+          </li>
+
+          <li class="has-submenu">
+            <div class="iocn-link">
+              <a href="#">
+                <i class="bx bxs-cog"></i>
+                <span class="links_name">Configuración</span>
+              </a>
+              <i class="bx bxs-chevron-down arrow"></i>
+            </div>
+            <ul class="sub-menu">
+              <li>
+                <a href="#"
+                  ><i class="bx bx-dollar-circle"></i> Divisas y Tasas</a
+                >
+              </li>
+              <li>
+                <a href="#"><i class="bx bx-buildings"></i> Datos de Empresa</a>
+              </li>
+              <li>
+                <a href="#"><i class="bx bx-calculator"></i> Impuestos / IVA</a>
+              </li>
+              <li>
+                <a href="#"><i class="bx bx-server"></i> Sistema y Backup</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="profile-content">
+          <div class="profile">
+            <div class="profile-details">
+              <img src="https://i.pravatar.cc/150?img=11" alt="Alvaro" />
+              <div class="name_job">
+                <div class="name">Álvaro P.</div>
+                <div class="job">Web Dev</div>
+              </div>
+            </div>
+            <i class="bx bx-log-out" id="log_out"></i>
+          </div>
+        </div>
+      </aside>
+      <main class="main-content">
+        <header class="top-bar animate__animated animate__fadeIn">
+          <div class="header-left-group">
+            <div class="header-toggle" id="header-toggle">
+              <i class="bx bx-menu"></i>
+            </div>
+
+            <div class="search-box">
+              <i class="bx bx-search"></i>
+              <input type="text" placeholder="Buscar..." class="input-helper" />
+            </div>
+          </div>
+
+          <div class="top-actions">
+            <button id="theme-toggle" class="theme-btn" title="Cambiar modo">
+              <div class="theme-ball">
+                <i class="bx bx-moon moon-icon"></i>
+                <i class="bx bx-sun sun-icon"></i>
+              </div>
+            </button>
+
+            <div class="notifications">
+              <i class="bx bx-bell"></i>
+              <span class="badge">3</span>
+            </div>
+
+            <div class="header-profile-pic">
+              <img src="https://i.pravatar.cc/150?img=11" alt="Profile" />
+            </div>
+          </div>
+        </header>
+
+        <div class="content-wrapper">
+          <section class="stats-row animate__animated animate__fadeInDown">
+            <div class="stat-card card-purple">
+              <div class="stat-icon"><i class="bx bxs-heart"></i></div>
+              <div class="stat-info">
+                <h3>178+</h3>
+                <p>Save Products</p>
+              </div>
+            </div>
+            <div class="stat-card card-blue">
+              <div class="stat-icon"><i class="bx bxs-cube"></i></div>
+              <div class="stat-info">
+                <h3>20+</h3>
+                <p>Stock Products</p>
+              </div>
+            </div>
+            <div class="stat-card card-red">
+              <div class="stat-icon"><i class="bx bxs-shopping-bag"></i></div>
+              <div class="stat-info">
+                <h3>190+</h3>
+                <p>Sales Products</p>
+              </div>
+            </div>
+            <div class="stat-card card-orange">
+              <div class="stat-icon">
+                <i class="bx bxs-briefcase-alt-2"></i>
+              </div>
+              <div class="stat-info">
+                <h3>12+</h3>
+                <p>Job Application</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="bottom-row animate__animated animate__fadeInUp">
+            <div class="card activities-card">
+              <h3>Recent Activities</h3>
+              <div class="activity-list">
+                <div class="activity-item">
+                  <span class="act-time">40m</span>
+                  <div class="act-icon bg-red"><i class="bx bx-task"></i></div>
+                  <div class="act-info">
+                    <h4>Task Updated</h4>
+                    <p>Nikolai Updated a Task</p>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <span class="act-time">1d</span>
+                  <div class="act-icon bg-purple">
+                    <i class="bx bx-user-voice"></i>
+                  </div>
+                  <div class="act-info">
+                    <h4>Deal Added</h4>
+                    <p>Panshi Updated a Task</p>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <span class="act-time">2h</span>
+                  <div class="act-icon bg-blue"><i class="bx bx-news"></i></div>
+                  <div class="act-info">
+                    <h4>Published Article</h4>
+                    <p>Sanshi Updated a Article</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card orders-card">
+              <div class="card-header flex-between">
+                <div>
+                  <h3>Order Status</h3>
+                  <p class="text-muted">Overview of latest month</p>
+                </div>
+                <div class="table-actions">
+                  <button class="btn-sm bg-primary">
+                    <i class="bx bx-plus"></i> Add
+                  </button>
+                  <div class="search-sm">
+                    <i class="bx bx-search"></i>
+                    <input type="text" placeholder="Search" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>INVOICE</th>
+                      <th>CUSTOMERS</th>
+                      <th>FROM</th>
+                      <th>PRICE</th>
+                      <th>STATUS</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>12386</td>
+                      <td>Charly dues</td>
+                      <td>Russia</td>
+                      <td>$2652</td>
+                      <td>
+                        <span class="status-badge status-process">Process</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>12387</td>
+                      <td>Lara Croft</td>
+                      <td>USA</td>
+                      <td>$4500</td>
+                      <td>
+                        <span class="status-badge status-open">Open</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>12388</td>
+                      <td>Mario Bros</td>
+                      <td>Italy</td>
+                      <td>$1200</td>
+                      <td>
+                        <span class="status-badge status-process">Process</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <div class="card card-expandable">
+            <div class="card-header">
+              <h3 class="card-title">Usuarios Recientes</h3>
+              <div class="card-tools">
+                <span class="badge bg-purple">Nuevo</span>
+                <button type="button" class="btn-tool" data-widget="collapse">
+                  <i class="bx bx-minus"></i>
+                </button>
+              </div>
+            </div>
+            <div class="card-body-wrapper">
+              <div class="card-body">
+                <div
+                  class="charts-row"
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                    gap: 25px;
+                  "
+                >
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">Análisis de Rendimiento</h3>
+                    </div>
+                    <div
+                      class="chart-container"
+                      style="position: relative; height: 300px; width: 100%"
+                    >
+                      <canvas id="lineChart"></canvas>
+                    </div>
+                  </div>
+
+                  <div class="card">
+                    <div class="card-header">
+                      <h3 class="card-title">Transacciones</h3>
+                    </div>
+                    <div
+                      class="chart-container"
+                      style="position: relative; height: 300px; width: 100%"
+                    >
+                      <canvas id="donutChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div>
+      <canvas id="myChart"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

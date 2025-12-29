@@ -1,0 +1,107 @@
+{
+  "empresa": {
+    "nombre": "ADRICELL",
+    "slogan": "Tecnología a tu alcance",
+    "ubicacion": "Av. 20 entre calles 25 y 26, Barquisimeto, Lara, Venezuela.",
+    "horario": {
+      "lunes_viernes": "8:30 AM - 5:30 PM",
+      "sabados": "9:00 AM - 2:00 PM",
+      "domingos": "Cerrado"
+    },
+    "contacto": {
+      "telefono": "+58 412-1234567",
+      "email": "ventas@adricell.com",
+      "instagram": "@adricell_ve"
+    }
+  },
+  "servicios": [
+    "Venta de Smartphones (Android, iPhone, Tecno, Honor, Samsung, Xiaomi)",
+    "Venta de Accesorios (Forros, cargadores, audífonos)",
+    "Instalación de Vidrios Templados y Protectores de Pantalla"
+  ],
+  "catalogo_destacado": [{
+      "modelo": "Xiaomi Redmi Note 13",
+      "precio_usd": 180,
+      "caracteristicas": "8GB RAM, 256GB Almacenamiento, Cámara principal 108MP, Batería de larga duración (5000 mAh)."
+    },
+    {
+      "modelo": "Samsung Galaxy A54",
+      "precio_usd": 320,
+      "caracteristicas": "Resistente al agua (IP67), 5G, Pantalla Super AMOLED de 120Hz, Diseño premium."
+    },
+    {
+      "modelo": "iPhone 15",
+      "precio_usd": 850,
+      "caracteristicas": "Chip A16 Bionic, Dynamic Island, Cámara de 48MP, Ecosistema Apple, Conexión USB-C."
+    },
+    {
+      "modelo": "Tecno Spark 20 Pro",
+      "precio_usd": 150,
+      "caracteristicas": "6GB RAM, 128GB Almacenamiento, Batería 6000 mAh con carga rápida, Ideal para uso intensivo."
+    },
+    {
+      "modelo": "Honor Magic 6 Lite",
+      "precio_usd": 280,
+      "caracteristicas": "12GB RAM (Expansible), 256GB Almacenamiento, Pantalla OLED curva, Resistencia a caídas mejorada."
+    },
+    {
+      "modelo": "Xiaomi 14 Pro",
+      "precio_usd": 999,
+      "caracteristicas": "Procesador Snapdragon 8 Gen 3, 12GB RAM, Lentes Leica, Carga ultra rápida de 120W."
+    },
+    {
+      "modelo": "Samsung Galaxy S24 Ultra",
+      "precio_usd": 1250,
+      "caracteristicas": "El buque insignia de Samsung. Cuerpo de titanio, S Pen integrado, funciones Galaxy AI avanzadas, cámara de 200MP."
+    },
+    {
+      "modelo": "iPhone 15 Pro Max",
+      "precio_usd": 1400,
+      "caracteristicas": "Chip A17 Pro, Marco de Titanio, Zoom óptico 5x, Máximo rendimiento para fotografía y video profesional."
+    },
+    {
+      "modelo": "Tecno Camon 20 Premier",
+      "precio_usd": 400,
+      "caracteristicas": "Cámara principal de 108MP con estabilización, 8GB RAM, Acabado en cuero vegano, Almacenamiento 512GB."
+    },
+    {
+      "modelo": "Honor 90",
+      "precio_usd": 450,
+      "caracteristicas": "Pantalla AMOLED curva, 12GB RAM, Cámara de 200MP, Especializado en retratos."
+    },
+    {
+      "modelo": "Poco X6 Pro",
+      "precio_usd": 300,
+      "caracteristicas": "Chipset MediaTek Dimensity 8300-Ultra, 12GB RAM, Ideal para Gaming competitivo, Carga 67W."
+    },
+    {
+      "modelo": "Motorola Edge 40 Neo",
+      "precio_usd": 350,
+      "caracteristicas": "Resistencia al agua IP68, Diseño delgado y liviano, Carga TurboPower 68W, Pantalla pOLED."
+    },
+    {
+      "modelo": "Xiaomi 13T",
+      "precio_usd": 650,
+      "caracteristicas": "Lentes profesionales Leica, Pantalla AMOLED 144Hz, Batería 5000mAh, Gran opción en gama alta-media."
+    },
+    {
+      "modelo": "Samsung Galaxy Z Flip 5",
+      "precio_usd": 900,
+      "caracteristicas": "Teléfono plegable, Pantalla externa más grande para widgets, Diseño compacto y moderno."
+    },
+    {
+      "modelo": "Tecno Pova 6",
+      "precio_usd": 190,
+      "caracteristicas": "Batería de larga duración 6000mAh, Sistema de enfriamiento avanzado, Optimizado para sesiones de juego extendidas."
+    },
+    {
+      "modelo": "Honor X8b",
+      "precio_usd": 220,
+      "caracteristicas": "Diseño muy ligero y delgado, Cámara de 108MP, Pantalla con alto brillo, Opción económica con buenas prestaciones."
+    }
+  ],
+  "politicas": {
+    "garantia": "3 meses de garantía por defectos de fábrica en equipos nuevos, 30 días en servicio técnico y repuestos. No cubre daños por líquidos o caídas accidentales.",
+    "envios": "Ofrecemos envíos asegurados a nivel nacional por Zoom, Tealca y MRW. Delivery gratuito en la mayoría de las zonas céntricas de Barquisimeto."
+  }
+}
